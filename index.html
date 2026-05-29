@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyReach — B2B Drone Delivery for Georgia's Regions</title>
+<meta name="description" content="SkyReach delivers medicaments, accessories, and food to underserved regions of Georgia via autonomous delivery drones. A B2B logistics network bringing essential goods to where they're needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1623;
+  --deep:#0d2438;
+  --sky:#1f6feb;
+  --sky-bright:#3b9bff;
+  --mint:#34d8a8;
+  --paper:#f4f7fb;
+  --cloud:#dce8f5;
+  --amber:#ffb454;
+  --max-w:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Spline Sans',sans-serif;
+  background:var(--ink);
+  color:var(--paper);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Sora',sans-serif;line-height:1.05;}
+
+/* ---------- Nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,5vw,60px);
+  backdrop-filter:blur(14px);
+  background:rgba(10,22,35,.55);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Sora';font-weight:800;font-size:1.25rem;letter-spacing:-.02em;}
+.logo svg{width:30px;height:30px;}
+.logo span b{color:var(--mint);}
+.nav-links{display:flex;gap:30px;align-items:center;}
+.nav-links a{color:var(--cloud);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--sky-bright);}
+.nav-cta{
+  background:var(--mint);color:var(--ink);padding:10px 20px;border-radius:40px;
+  font-weight:600;font-size:.9rem;transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(52,216,168,.35);color:var(--ink)!important;}
+.burger{display:none;background:none;border:none;color:var(--paper);font-size:1.6rem;cursor:pointer;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:140px clamp(20px,5vw,60px) 80px;
+  background:
+    radial-gradient(900px 600px at 78% 18%,rgba(31,111,235,.30),transparent 60%),
+    radial-gradient(700px 500px at 12% 90%,rgba(52,216,168,.18),transparent 55%),
+    linear-gradient(180deg,#0a1623 0%,#0d2438 100%);
+  overflow:hidden;
+}
+.grid-lines{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(circle at 70% 40%,black,transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;}
+.tagline{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(52,216,168,.12);border:1px solid rgba(52,216,168,.35);
+  color:var(--mint);padding:7px 16px;border-radius:40px;font-size:.82rem;font-weight:600;
+  letter-spacing:.04em;margin-bottom:26px;
+}
+.tagline .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero h1{font-size:clamp(2.6rem,5.7vw,4.6rem);font-weight:800;letter-spacing:-.03em;margin-bottom:24px;}
+.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(120deg,var(--sky-bright),var(--mint));-webkit-background-clip:text;background-clip:text;}
+.hero p.lead{font-size:clamp(1.05rem,1.7vw,1.25rem);color:var(--cloud);max-width:540px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{
+  background:linear-gradient(120deg,var(--sky),var(--sky-bright));color:#fff;
+  padding:15px 30px;border-radius:44px;font-weight:600;text-decoration:none;font-size:1rem;
+  display:inline-flex;align-items:center;gap:9px;transition:transform .2s,box-shadow .2s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(31,111,235,.45);}
+.btn-ghost{
+  border:1px solid rgba(255,255,255,.22);color:var(--paper);padding:15px 28px;border-radius:44px;
+  font-weight:600;text-decoration:none;font-size:1rem;transition:background .2s,border-color .2s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:var(--sky-bright);}
+
+/* hero visual */
+.hero-visual{position:relative;height:430px;}
+.orbit-card{
+  position:absolute;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;padding:18px 20px;backdrop-filter:blur(8px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite;
+}
+.orbit-card h4{font-size:.95rem;color:#fff;margin-bottom:3px;}
+.orbit-card small{color:var(--cloud);font-size:.78rem;}
+.orbit-card .ic{font-size:1.5rem;margin-bottom:8px;display:block;}
+.c1{top:0;left:0;animation-delay:0s;}
+.c2{top:140px;right:0;animation-delay:1.5s;}
+.c3{bottom:0;left:40px;animation-delay:3s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.drone-core{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(52,216,168,.25),transparent 70%);
+  display:flex;align-items:center;justify-content:center;
+}
+.drone-core svg{width:90px;height:90px;animation:hover 4s ease-in-out infinite;}
+@keyframes hover{0%,100%{transform:translateY(-6px) rotate(-2deg);}50%{transform:translateY(6px) rotate(2deg);}}
+.ring{position:absolute;top:50%;left:50%;border:1px dashed rgba(59,155,255,.3);border-radius:50%;transform:translate(-50%,-50%);}
+.ring.r1{width:260px;height:260px;animation:spin 26s linear infinite;}
+.ring.r2{width:380px;height:380px;animation:spin 40s linear infinite reverse;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(70px,9vw,120px) clamp(20px,5vw,60px);}
+.wrap{max-width:var(--max-w);margin:0 auto;}
+.eyebrow{color:var(--mint);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px;}
+.sec-title{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px;max-width:720px;}
+.sec-sub{color:var(--cloud);font-size:1.08rem;max-width:640px;margin-bottom:54px;}
+
+/* problem */
+.problem{background:var(--deep);}
+.prob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.prob-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:32px 28px;
+  transition:transform .3s,border-color .3s;
+}
+.prob-card:hover{transform:translateY(-6px);border-color:rgba(59,155,255,.4);}
+.prob-card .num{font-family:'Sora';font-size:2.6rem;font-weight:800;color:var(--sky-bright);line-height:1;margin-bottom:12px;}
+.prob-card h3{font-size:1.15rem;margin-bottom:10px;color:#fff;}
+.prob-card p{color:var(--cloud);font-size:.96rem;}
+
+/* what we deliver */
+.deliver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.del-card{
+  position:relative;border-radius:22px;padding:36px 30px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(160deg,rgba(255,255,255,.045),transparent);
+}
+.del-card .glow{position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(60px);top:-40px;right:-40px;opacity:.5;}
+.del-card .ic{font-size:2.4rem;margin-bottom:18px;display:block;}
+.del-card h3{font-size:1.3rem;margin-bottom:12px;}
+.del-card p{color:var(--cloud);font-size:.97rem;}
+.del-1 .glow{background:#ff6b6b;}
+.del-2 .glow{background:var(--mint);}
+.del-3 .glow{background:var(--amber);}
+
+/* how it works */
+.how{background:var(--deep);}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;position:relative;}
+.step{position:relative;}
+.step .badge{
+  width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--sky),var(--mint));font-family:'Sora';font-weight:800;font-size:1.3rem;color:var(--ink);margin-bottom:20px;
+}
+.step h3{font-size:1.15rem;margin-bottom:10px;}
+.step p{color:var(--cloud);font-size:.95rem;}
+
+/* B2B / market */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.b2b-list{list-style:none;margin-top:28px;}
+.b2b-list li{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.b2b-list .check{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(52,216,168,.15);border:1px solid var(--mint);color:var(--mint);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:3px;}
+.b2b-list h4{font-size:1.05rem;color:#fff;margin-bottom:2px;}
+.b2b-list p{color:var(--cloud);font-size:.93rem;}
+.stat-panel{
+  background:linear-gradient(160deg,rgba(31,111,235,.18),rgba(52,216,168,.08));
+  border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:44px 40px;
+}
+.stat-row{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.09);}
+.stat-row:last-child{border-bottom:none;}
+.stat-row .big{font-family:'Sora';font-size:2.2rem;font-weight:800;background:linear-gradient(120deg,var(--sky-bright),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat-row .lbl{color:var(--cloud);font-size:.95rem;text-align:right;max-width:200px;}
+
+/* CTA */
+.cta{
+  text-align:center;
+  background:
+    radial-gradient(700px 400px at 50% 0%,rgba(31,111,235,.35),transparent 60%),
+    var(--ink);
+}
+.cta h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:20px;}
+.cta p{color:var(--cloud);font-size:1.1rem;max-width:520px;margin:0 auto 36px;}
+.badge-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,180,84,.12);border:1px solid rgba(255,180,84,.4);color:var(--amber);padding:8px 18px;border-radius:40px;font-size:.85rem;font-weight:600;margin-bottom:30px;}
+
+/* footer */
+footer{padding:46px clamp(20px,5vw,60px);border-top:1px solid rgba(255,255,255,.07);background:var(--deep);}
+.foot-in{max-width:var(--max-w);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+footer .cloud{color:var(--cloud);font-size:.88rem;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media(max-width:860px){
+  .nav-links{display:none;}
+  .burger{display:block;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{height:340px;margin-top:20px;}
+  .split{grid-template-columns:1fr;gap:36px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M20 6 L33 14 L20 22 L7 14 Z" fill="#34d8a8"/><path d="M7 14 L20 22 L20 34 L7 26 Z" fill="#1f6feb"/><path d="M33 14 L20 22 L20 34 L33 26 Z" fill="#3b9bff"/></svg>
+    <span>Sky<b>Reach</b></span>
+  </div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#deliver">What We Carry</a>
+    <a href="#how">How It Works</a>
+    <a href="#b2b">For Business</a>
+    <a href="#contact" class="nav-cta">Partner With Us</a>
+  </div>
+  <button class="burger" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">☰</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="grid-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="tagline"><span class="dot"></span> B2B AUTONOMOUS DELIVERY · GEORGIA</div>
+      <h1>The shelves of the city, <em>delivered to every region.</em></h1>
+      <p class="lead">In Georgia, choice lives in the capitals. SkyReach is a B2B drone logistics network that flies medicaments, accessories, and food from regional hubs to the towns and villages that have always had to travel for them.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Become a Partner →</a>
+        <a href="#how" class="btn-ghost">See how it flies</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="drone-core">
+        <svg viewBox="0 0 100 100" fill="none">
+          <rect x="40" y="44" width="20" height="16" rx="4" fill="#34d8a8"/>
+          <rect x="44" y="58" width="12" height="10" rx="2" fill="#ffb454"/>
+          <line x1="22" y1="34" x2="42" y2="48" stroke="#3b9bff" stroke-width="3"/>
+          <line x1="78" y1="34" x2="58" y2="48" stroke="#3b9bff" stroke-width="3"/>
+          <line x1="22" y1="66" x2="42" y2="54" stroke="#3b9bff" stroke-width="3"/>
+          <line x1="78" y1="66" x2="58" y2="54" stroke="#3b9bff" stroke-width="3"/>
+          <ellipse cx="20" cy="33" rx="13" ry="3.5" fill="#3b9bff" opacity=".7"/>
+          <ellipse cx="80" cy="33" rx="13" ry="3.5" fill="#3b9bff" opacity=".7"/>
+          <ellipse cx="20" cy="67" rx="13" ry="3.5" fill="#3b9bff" opacity=".7"/>
+          <ellipse cx="80" cy="67" rx="13" ry="3.5" fill="#3b9bff" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="orbit-card c1"><span class="ic">💊</span><h4>Medicaments</h4><small>Pharmacy → village in minutes</small></div>
+      <div class="orbit-card c2"><span class="ic">🥫</span><h4>Food & essentials</h4><small>No more all-day trips</small></div>
+      <div class="orbit-card c3"><span class="ic">🔧</span><h4>Accessories & parts</h4><small>On-demand for local shops</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <p class="eyebrow reveal">The gap we close</p>
+    <h2 class="sec-title reveal">Outside the regional centers, options run out.</h2>
+    <p class="sec-sub reveal">Across Georgia, the wide selection of medicine, goods, and food concentrates in regional capitals. People living in surrounding towns and villages must travel hours to buy what city dwellers find around the corner.</p>
+    <div class="prob-grid">
+      <div class="prob-card reveal"><div class="num">2–4h</div><h3>Round trips for basics</h3><p>A single prescription or hard-to-find item can cost a villager half a day of travel and transport fares.</p></div>
+      <div class="prob-card reveal"><div class="num">1</div><h3>Center, many dependents</h3><p>Each region's capital serves dozens of smaller settlements that have little to no retail of their own.</p></div>
+      <div class="prob-card reveal"><div class="num">∞</div><h3>Demand with no supply line</h3><p>Local shops can't stock variety, and there's no fast, affordable way to move small parcels the last mile.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVER -->
+<section id="deliver">
+  <div class="wrap">
+    <p class="eyebrow reveal">What we carry</p>
+    <h2 class="sec-title reveal">Three lifelines, one flight path.</h2>
+    <p class="sec-sub reveal">SkyReach drones move the categories that matter most when distance is the barrier — fast, traceable, and temperature-aware where it counts.</p>
+    <div class="deliver-grid">
+      <div class="del-card del-1 reveal"><span class="glow"></span><span class="ic">💊</span><h3>Medicaments</h3><p>Prescriptions and OTC medicine flown from licensed regional pharmacies to clinics, shops, and patients — cutting waiting time from hours to minutes.</p></div>
+      <div class="del-card del-2 reveal"><span class="glow"></span><span class="ic">🥫</span><h3>Food & Groceries</h3><p>Fresh and packaged essentials delivered to villages where the nearest full selection is a long drive away.</p></div>
+      <div class="del-card del-3 reveal"><span class="glow"></span><span class="ic">🔧</span><h3>Accessories & Parts</h3><p>Spare parts, tools, and accessories on demand for local businesses and households — no inventory burden for small shops.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">How it works</p>
+    <h2 class="sec-title reveal">From hub to doorstep, automatically.</h2>
+    <p class="sec-sub reveal">We operate the network; our B2B partners plug in their inventory and orders.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="badge">1</div><h3>Partner stocks the hub</h3><p>Pharmacies, distributors, and retailers list goods at a SkyReach regional hub.</p></div>
+      <div class="step reveal"><div class="badge">2</div><h3>Order comes in</h3><p>A village shop, clinic, or business places an order through our platform.</p></div>
+      <div class="step reveal"><div class="badge">3</div><h3>Drone takes flight</h3><p>An autonomous drone loads the parcel and flies the optimized route directly to the settlement.</p></div>
+      <div class="step reveal"><div class="badge">4</div><h3>Delivered & tracked</h3><p>Goods arrive in minutes with full traceability — including cold-chain for sensitive medicine.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- B2B -->
+<section id="b2b">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Built for business</p>
+      <h2 class="sec-title">A logistics layer your business can build on.</h2>
+      <p class="sec-sub" style="margin-bottom:0;">SkyReach is B2B-first. We don't compete with local commerce — we extend its reach.</p>
+      <ul class="b2b-list">
+        <li><span class="check">✓</span><div><h4>Pharmacies & distributors</h4><p>Reach patients beyond your physical catchment without opening new branches.</p></div></li>
+        <li><span class="check">✓</span><div><h4>Retailers & wholesalers</h4><p>Offer city-level selection to rural customers and unlock new revenue.</p></div></li>
+        <li><span class="check">✓</span><div><h4>Local shops & clinics</h4><p>Order what you need, when you need it — no big inventory, no long trips.</p></div></li>
+      </ul>
+    </div>
+    <div class="stat-panel reveal">
+      <div class="stat-row"><span class="big">Minutes</span><span class="lbl">delivery time vs. hours of travel today</span></div>
+      <div class="stat-row"><span class="big">B2B</span><span class="lbl">model — we power partners, not replace them</span></div>
+      <div class="stat-row"><span class="big">3</span><span class="lbl">core categories: medicine, food, accessories</span></div>
+      <div class="stat-row"><span class="big">Georgia</span><span class="lbl">regions first, then beyond the borders</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <span class="badge-pill reveal">🚀 Applying to GITA Global 500 · Georgia Startup Academy</span>
+    <h2 class="reveal">Let's bring the whole catalog to every corner of Georgia.</h2>
+    <p class="reveal">Partner with SkyReach, invest, or join our pilot program. We're connecting regional supply to regional demand — one flight at a time.</p>
+    <div class="hero-btns reveal" style="justify-content:center;">
+      <a href="mailto:hello@skyreach.ge" class="btn-primary">Get in touch →</a>
+      <a href="#how" class="btn-ghost">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 6 L33 14 L20 22 L7 14 Z" fill="#34d8a8"/><path d="M7 14 L20 22 L20 34 L7 26 Z" fill="#1f6feb"/><path d="M33 14 L20 22 L20 34 L33 26 Z" fill="#3b9bff"/></svg>
+      <span>Sky<b>Reach</b></span>
+    </div>
+    <p class="cloud">© 2026 SkyReach · B2B Drone Delivery for Georgia's Regions · hello@skyreach.ge</p>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'), (i%4)*90); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+  if(window.innerWidth<860) document.querySelector('.nav-links').style.display='none';
+}));
+</script>
+</body>
+</html>
